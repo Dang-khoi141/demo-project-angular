@@ -1,0 +1,121 @@
+<div class="min-h-screen bg-gray-50 flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
+  <div class="w-full max-w-md">
+    <div class="bg-white rounded-xl sm:rounded-2xl shadow-lg sm:shadow-xl p-6 sm:p-8">
+      
+      <!-- Header -->
+      <div class="text-center mb-6 sm:mb-8">
+        <h1 class="text-gray-900 mb-2 text-2xl sm:text-3xl font-semibold">
+          Welcome Back
+        </h1>
+        <p class="text-gray-600 text-sm sm:text-base">
+          Sign in to your FreshMart account
+        </p>
+      </div>
+
+      <!-- Form -->
+      <form (submit)="handleSubmit($event)" class="space-y-4 sm:space-y-6">
+        
+        <!-- Email Field -->
+        <div>
+          <label class="block text-gray-700 font-medium text-sm mb-2">
+            Email Address
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <svg class="h-5 w-5 text-gray-400" fill="none" strokeWidth="1.5" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+            </div>
+            <input
+              type="email"
+              name="email"
+              [value]="formData.email"
+              (input)="handleChange($event, 'email')"
+              placeholder="you@example.com"
+              [class]="errors.email ? 'w-full h-11 sm:h-12 pl-10 pr-4 rounded-lg sm:rounded-xl border text-sm sm:text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-colors border-red-300' : 'w-full h-11 sm:h-12 pl-10 pr-4 rounded-lg sm:rounded-xl border text-sm sm:text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-colors border-gray-200'"
+            />
+          </div>
+          <p *ngIf="errors.email" class="mt-1 text-xs sm:text-sm text-red-600">
+            {{ errors.email }}
+          </p>
+        </div>
+
+        <!-- Password Field -->
+        <div>
+          <label class="block text-gray-700 font-medium text-sm mb-2">
+            Password
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <svg class="h-5 w-5 text-gray-400" fill="none" strokeWidth="1.5" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+            </div>
+            <input
+              type="password"
+              name="password"
+              [value]="formData.password"
+              (input)="handleChange($event, 'password')"
+              placeholder="Enter your password"
+              [class]="errors.password ? 'w-full h-11 sm:h-12 pl-10 pr-4 rounded-lg sm:rounded-xl border text-sm sm:text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-colors border-red-300' : 'w-full h-11 sm:h-12 pl-10 pr-4 rounded-lg sm:rounded-xl border text-sm sm:text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-colors border-gray-200'"
+            />
+          </div>
+          <p *ngIf="errors.password" class="mt-1 text-xs sm:text-sm text-red-600">
+            {{ errors.password }}
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div class="flex justify-between items-center">
+          <div class="text-left">
+            <a
+              routerLink="/forgot-password"
+              class="text-brand hover:text-emerald-600 text-[11px] xs:text-xs sm:text-sm font-medium transition-colors inline-block"
+            >
+              Forgot password?
+            </a>
+          </div>
+
+          <div class="text-right">
+            <a
+              routerLink="/"
+              class="text-brand hover:text-emerald-600 text-[11px] xs:text-xs sm:text-sm font-medium transition-colors inline-block whitespace-nowrap"
+            >
+              Come Back Landing Page
+            </a>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          [disabled]="isLoading"
+          class="w-full h-11 sm:h-12 bg-brand hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base rounded-lg sm:rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <div *ngIf="isLoading" class="flex items-center justify-center">
+            <svg class="animate-spin -ml-1 mr-3 h-4 w-4 sm:h-5 sm:w-5 text-white" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Signing In...
+          </div>
+          <span *ngIf="!isLoading">Sign In</span>
+        </button>
+
+        <!-- Register Link -->
+        <div class="text-center pt-2">
+          <p class="text-gray-600 text-xs sm:text-sm">
+            Don't have an account?
+            <a
+              routerLink="/register"
+              class="text-brand hover:text-emerald-600 font-semibold transition-colors"
+            >
+              Create one here
+            </a>
+          </p>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
