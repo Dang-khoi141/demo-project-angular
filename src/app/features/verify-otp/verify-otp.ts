@@ -1,4 +1,3 @@
-// verify-otp.ts
 import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -34,28 +33,30 @@ export class VerifyOtpComponent {
 }
 
   handleVerify(): void {
-    if (!this.otp.trim()) {
-      this.errorMessage = 'Vui lòng nhập mã OTP';
-      return;
-    }
-
-    this.loading = true;
-
-    const payload: RegisterPayload = {
-      ...this.registerData,
-      otp: this.otp
-    };
-
-    this.authService.register(payload).subscribe({
-      next: () => {
-        this.loading = false;
-        this.router.navigate(['/login']);
-      },
-      error: (err: HttpErrorResponse) => {
-        this.loading = false;
-        this.errorMessage = 'Mã OTP không đúng hoặc đã hết hạn';
-        console.error('Register error:', err);
-      }
-    });
+  if (!this.otp.trim()) {
+    this.errorMessage = 'Vui lòng nhập mã OTP';
+    return;
   }
+
+  this.loading = true;
+
+  const { confirmPassword, ...rest } = this.registerData; // loại bỏ confirmPassword
+
+  const payload: RegisterPayload = {
+    ...rest,
+    otp: this.otp
+  };
+
+  this.authService.register(payload).subscribe({
+    next: () => {
+      this.loading = false;
+      this.router.navigate(['/login']);
+    },
+    error: (err: HttpErrorResponse) => {
+      this.loading = false;
+      this.errorMessage = 'Mã OTP không đúng hoặc đã hết hạn';
+      console.error('Register error message:', err.error?.message);
+    }
+  });
+}
 }
