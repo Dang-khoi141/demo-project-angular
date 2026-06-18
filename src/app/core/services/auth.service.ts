@@ -1,54 +1,130 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { inject, Injectable } from '@angular/core';
+import { Observable, tap } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
-interface LoginFormTypes {
+export interface RegisterPayload {
+  name: string;
+  email: string;
+  phone: string;
+  password: string;
+  otp: string;
+}
+
+export interface LoginPayload {
   email: string;
   password: string;
 }
 
-interface LoginResponse {
-  success: boolean;
-  token: string;
+export interface AuthTokens {
+  accessToken: string;
+  refreshToken: string;
+}
+
+export interface RegisterResponse {
+  message: string;
   user: {
     id: string;
     email: string;
     name: string;
+    role: string;
   };
 }
 
+const ACCESS_TOKEN_KEY = 'accessToken';
+const REFRESH_TOKEN_KEY = 'refreshToken';
+
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AuthService {
-  private apiUrl = '/api/auth';
+  private http = inject(HttpClient);
+  private apiUrl = environment.apiUrl;
 
-  constructor(private http: HttpClient) {}
+  // =========================
+  // SEND OTP
+  // =========================
 
-  login(formData: LoginFormTypes): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, formData)
-      .pipe(
-        map(response => {
-          // Store token in localStorage
-          if (response.token) {
-            localStorage.setItem('auth_token', response.token);
-          }
-          return response;
-        })
-      );
+ sendOtp(email: string): Observable<{ message: string }> {
+  return this.http.post<{ message: string }>(
+    `${this.apiUrl}/otp/register`,
+    { email }
+  );
+}
+
+  // =========================
+  // REGISTER
+  // =========================
+
+  register(data: RegisterPayload): Observable<RegisterResponse> {
+    return this.http.post<RegisterResponse>(
+      `${this.apiUrl}/auth/register`,
+      data
+    );
+  }
+
+  // =========================
+  // LOGIN
+  // =========================
+
+  login(data: LoginPayload): Observable<AuthTokens> {
+    return this.http.post<AuthTokens>(
+      `${this.apiUrl}/auth/login`,
+      data
+    ).pipe(
+      tap((tokens) => this.saveTokens(tokens))
+    );
+  }
+
+  // =========================
+  // REFRESH TOKEN
+  // =========================
+
+  refreshTokens(): Observable<AuthTokens> {
+    const refreshToken = this.getRefreshToken();
+
+    return this.http.post<AuthTokens>(
+      `${this.apiUrl}/auth/refresh`,
+      { refreshToken }
+    ).pipe(
+      tap((tokens) => this.saveTokens(tokens))
+    );
+  }
+
+  // =========================
+  // RESET PASSWORD
+  // =========================
+
+ resetPassword(data: { email: string; otp: string; newPassword: string }): Observable<{ message: string }> {
+  return this.http.post<{ message: string }>(
+    `${this.apiUrl}/otp/reset-password`,
+    data
+  );
+}
+
+  // =========================
+  // TOKEN STORAGE
+  // =========================
+
+  saveTokens(tokens: AuthTokens): void {
+    localStorage.setItem(ACCESS_TOKEN_KEY, tokens.accessToken);
+    localStorage.setItem(REFRESH_TOKEN_KEY, tokens.refreshToken);
+  }
+
+  getAccessToken(): string | null {
+    return localStorage.getItem(ACCESS_TOKEN_KEY);
+  }
+
+  getRefreshToken(): string | null {
+    return localStorage.getItem(REFRESH_TOKEN_KEY);
+  }
+
+  isLoggedIn(): boolean {
+    return !!this.getAccessToken();
   }
 
   logout(): void {
-    localStorage.removeItem('auth_token');
-  }
-
-  isAuthenticated(): boolean {
-    const token = localStorage.getItem('auth_token');
-    return token !== null;
-  }
-
-  getToken(): string | null {
-    return localStorage.getItem('auth_token');
+    localStorage.removeItem(ACCESS_TOKEN_KEY);
+    localStorage.removeItem(REFRESH_TOKEN_KEY);
   }
 }

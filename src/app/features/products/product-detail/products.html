@@ -1,0 +1,25 @@
+<app-header></app-header>
+
+<div *ngIf="loading" class="flex justify-center items-center h-[300px] text-gray-500">
+  Đang tải sản phẩm...
+</div>
+
+<div *ngIf="!loading && !product" class="text-center py-20 text-red-500">
+  Không tìm thấy sản phẩm.
+</div>
+
+<div *ngIf="!loading && product" class="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-10 space-y-6 sm:space-y-10 mt-20 sm:mt-28">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10">
+    <app-product-gallery [image]="product.image" [name]="product.name"></app-product-gallery>
+    <div class="flex flex-col space-y-4 sm:space-y-6">
+      <app-product-info [product]="product"></app-product-info>
+      <app-add-to-cart [product]="product"></app-add-to-cart>
+    </div>
+  </div>
+
+  <app-product-tabs [product]="product">
+  
+  </app-product-tabs>
+
+
+</div>

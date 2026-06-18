@@ -47,7 +47,7 @@ export class FeaturedProductsComponent implements OnInit {
     this.loading = true;
     this.productService.getProducts().subscribe({
       next: (data) => {
-        console.log('Featured products response:', data, 'isArray:', Array.isArray(data));
+        // console.log('Featured products response:', data, 'isArray:', Array.isArray(data));
         const products = Array.isArray(data) ? data : [];
         this.products = products;
         if (!Array.isArray(this.products)) {

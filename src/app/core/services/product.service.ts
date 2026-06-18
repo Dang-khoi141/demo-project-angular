@@ -30,12 +30,6 @@ export class ProductService {
     );
   }
 
-  getProductById(id: string): Observable<Product> {
-    return this.http.get<Product>(
-      `${this.apiUrl}/products/${id}`
-    );
-  }
-
   createProduct(data: any) {
     return this.http.post(
       `${this.apiUrl}/products`,
@@ -66,6 +60,20 @@ export class ProductService {
       return [];
     }),
     catchError(() => of([]))
+    );
+  }
+  getProductById(id: string): Observable<Product | null> {
+  return this.http.get<unknown>(`${this.apiUrl}/products/${id}`).pipe(
+    map((response) => {
+      if (response && typeof response === 'object' && 'data' in response) {
+        return (response as { data: Product }).data;
+      }
+      return response as Product;
+    }),
+    catchError((error) => {
+      console.error('ProductService.getProductById error:', error);
+      return of(null);
+    })
   );
 }
 }

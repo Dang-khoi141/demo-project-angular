@@ -39,7 +39,8 @@ module.exports = {
         client: "#FAFAFA",
         hover: "#A6A7FF",
         btn: "#F1F1FF",
-        bg_sm: "#f4f6fe",
+        bg_sm: "#f4f6fe", 
+        brand: "#10b981",
       },
       backgroundImage: {
         gradient_top: "linear-gradient(to top,white 10%,transparent 60%)",

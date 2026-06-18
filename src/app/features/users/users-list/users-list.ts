@@ -20,7 +20,7 @@ export class UsersListComponent implements OnInit {
   loadUsers(): void {
     this.userService.getUsers().subscribe({
       next: (res: any) => {
-        console.log('Users:', res);
+        // console.log('Users:', res);
         this.users = res;
       },
       error: (err) => {

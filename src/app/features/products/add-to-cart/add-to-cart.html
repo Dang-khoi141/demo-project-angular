@@ -1,0 +1,24 @@
+<div class="space-y-3 sm:space-y-4">
+  <div class="flex items-center gap-2 sm:gap-3">
+    <button
+      (click)="decrease()"
+      class="px-2.5 sm:px-3 py-1 sm:py-1.5 text-sm sm:text-base bg-gray-200 hover:bg-gray-300 rounded transition"
+    >
+      -
+    </button>
+    <span class="px-3 sm:px-4 font-medium text-sm sm:text-base">{{ quantity }}</span>
+    <button
+      (click)="increase()"
+      class="px-2.5 sm:px-3 py-1 sm:py-1.5 text-sm sm:text-base bg-gray-200 hover:bg-gray-300 rounded transition"
+    >
+      +
+    </button>
+  </div>
+
+  <button
+    (click)="handleAdd()"
+    class="w-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold py-2.5 sm:py-3 rounded-lg transition text-sm sm:text-base"
+  >
+    THÊM VÀO GIỎ HÀNG
+  </button>
+</div>

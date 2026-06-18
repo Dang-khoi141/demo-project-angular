@@ -1,0 +1,41 @@
+<div class="min-h-screen bg-gray-50 flex items-center justify-center px-4 sm:px-6 py-6 sm:py-12">
+  <div class="w-full max-w-md">
+    <div class="bg-white rounded-xl sm:rounded-2xl shadow-lg sm:shadow-xl p-6 sm:p-8">
+      <div class="text-center mb-6 sm:mb-8">
+        <h1 class="text-gray-900 mb-2 text-2xl sm:text-3xl font-semibold">
+          Verify OTP
+        </h1>
+        <p class="text-gray-600 text-sm sm:text-base">
+          Nhập mã OTP đã gửi đến {{ registerData?.email }}
+        </p>
+      </div>
+
+      <form (ngSubmit)="handleVerify()" class="space-y-4 sm:space-y-5">
+        <div>
+          <label class="block text-gray-700 font-medium text-sm mb-2">
+            Mã OTP
+          </label>
+          <input
+            type="text"
+            [(ngModel)]="otp"
+            name="otp"
+            placeholder="Nhập 6 số OTP"
+            maxlength="6"
+            class="w-full h-11 sm:h-12 px-4 rounded-lg sm:rounded-xl border border-gray-200 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-brand placeholder-gray-400"
+          />
+          <p *ngIf="errorMessage" class="mt-1 text-xs sm:text-sm text-red-600">
+            {{ errorMessage }}
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="loading"
+          class="w-full h-11 sm:h-12 bg-brand text-white font-semibold text-sm sm:text-base rounded-lg sm:rounded-xl cursor-pointer bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl"
+        >
+          {{ loading ? 'Đang xác thực...' : 'Xác nhận' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
